@@ -37,7 +37,6 @@ Bentuk file:
       "takeProfit": [69062.5, 71093.75, 73125],
       "riskReward": 2.5,
       "confidence": 82,
-      "winRate": 71,
       "timeframe": "4H",
       "status": "active",
       "createdAt": "2026-11-28T08:00:00.000Z",
@@ -50,8 +49,11 @@ Bentuk file:
 
 `status` hanya boleh `active`, `hit_tp`, `hit_sl`, atau `expired`. Sinyal
 `active` wajib punya minimal satu level take-profit. ID sinyal harus unik.
-Validasi lengkap ada di `src/lib/signals-schema.ts` pada repo aplikasi dan
-dijalankan sebelum setiap penulisan.
+Validasi lengkap ada di `src/lib/signals-schema.ts` pada repo
+`rzzroza/rzzlab-website` dan dijalankan sebelum setiap penulisan.
+
+Field `winRate` pada snapshot lama dipertahankan demi kompatibilitas baca/tulis;
+bukan probabilitas terkalibrasi dan tidak lagi diisi oleh pipeline untuk sinyal baru.
 
 ## Siapa yang menulis?
 
@@ -59,11 +61,11 @@ Hanya workflow `.github/workflows/update-signals.yml`:
 
 | Jadwal | Pekerjaan | Efek |
 | --- | --- | --- |
-| Setiap 15 menit | `job:update-status` | Menutup sinyal aktif yang menyentuh TP1/SL berdasarkan harga live. |
+| Setiap 15 menit | `job:update-status` | Menutup sinyal aktif berdasarkan pemeriksaan harga spot TP1/SL; bukan rekonstruksi candle. |
 | Setiap 6 jam | `job:pipeline` | Menghitung kandidat baru dalam mode dry-run; tidak menulis data. |
 | Manual | `job:update-status`, `job:pipeline`, atau `job:pipeline:publish` | Publish manual hanya jika kandidat lolos ambang konfluensi. |
 
-Workflow akan checkout kode publik `rzzroza/rzzlab` ke `app/`, checkout repo
+Workflow akan checkout kode publik `rzzroza/rzzlab-website` ke `app/`, checkout repo
 ini ke `data/`, lalu menjalankan job dengan `SIGNALS_DATA_FILE` menunjuk ke
 `data/data/signals.json`. Commit dan push hanya dilakukan bila isi file benar-
 benar berubah.

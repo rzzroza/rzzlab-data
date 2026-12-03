@@ -35,9 +35,10 @@ jobs:
       - name: Checkout application code
         uses: actions/checkout@v5
         with:
-          repository: rzzroza/rzzlab
+          repository: rzzroza/rzzlab-website
           ref: main
           path: app
+          persist-credentials: false
 
       - name: Checkout data repository
         uses: actions/checkout@v5
