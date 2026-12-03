@@ -1,0 +1,107 @@
+name: Update signals data
+
+on:
+  schedule:
+    # Status TP/SL setiap 15 menit.
+    - cron: "*/15 * * * *"
+    # Kandidat pipeline (dry-run) setiap 6 jam, menit ke-10.
+    - cron: "10 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job yang dijalankan"
+        required: true
+        default: update-status
+        type: choice
+        options:
+          - update-status
+          - pipeline
+          - pipeline-publish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rzzlab-signals-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.job || 'scheduled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout application code
+        uses: actions/checkout@v4
+        with:
+          repository: rzzroza/rzzlab
+          ref: main
+          path: app
+
+      - name: Checkout data repository
+        uses: actions/checkout@v4
+        with:
+          path: data
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve job
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_JOB: ${{ inputs.job }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            JOB="$INPUT_JOB"
+          elif [ "$SCHEDULE" = "10 */6 * * *" ]; then
+            JOB="pipeline"
+          else
+            JOB="update-status"
+          fi
+          echo "job=$JOB" >> "$GITHUB_OUTPUT"
+          echo "Resolved job: $JOB"
+
+      - name: Update TP/SL statuses
+        if: steps.resolve.outputs.job == 'update-status'
+        working-directory: app
+        env:
+          SIGNALS_DATA_FILE: ${{ github.workspace }}/data/data/signals.json
+        run: npm run job:update-status
+
+      - name: Run pipeline (dry-run)
+        if: steps.resolve.outputs.job == 'pipeline'
+        working-directory: app
+        env:
+          SIGNALS_DATA_FILE: ${{ github.workspace }}/data/data/signals.json
+        run: npm run job:pipeline
+
+      - name: Run pipeline and publish
+        if: steps.resolve.outputs.job == 'pipeline-publish'
+        working-directory: app
+        env:
+          SIGNALS_DATA_FILE: ${{ github.workspace }}/data/data/signals.json
+        run: npm run job:pipeline:publish
+
+      - name: Commit data changes
+        working-directory: data
+        run: |
+          if git diff --quiet -- data/signals.json; then
+            echo "Tidak ada perubahan data; tidak ada commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/signals.json
+          git commit -m "chore(data): update signals snapshot"
+          git push
