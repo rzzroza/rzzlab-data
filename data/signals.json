@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T15:02:24.420Z",
+  "updatedAt": "2026-12-03T15:10:13.923Z",
   "signals": [
     {
       "id": "btc-long-001",
@@ -18,7 +18,7 @@
       "confidence": 80,
       "winRate": 79,
       "timeframe": "4H",
-      "status": "active",
+      "status": "hit_sl",
       "createdAt": "2026-12-03T14:17:24.416Z",
       "factors": [
         {
@@ -162,7 +162,8 @@
           "weight": 0.65
         }
       ],
-      "summary": "Rebound valid dari support demand $58,000-$58,400 di 4H. Didukung net inflow spot ETF institusional dan funding rate netral pasca-flush leverage."
+      "summary": "Rebound valid dari support demand $58,000-$58,400 di 4H. Didukung net inflow spot ETF institusional dan funding rate netral pasca-flush leverage.",
+      "updatedAt": "2026-12-03T15:10:13.923Z"
     },
     {
       "id": "eth-short-002",
@@ -180,7 +181,7 @@
       "confidence": 72,
       "winRate": 71,
       "timeframe": "1H",
-      "status": "active",
+      "status": "hit_tp",
       "createdAt": "2026-12-03T13:02:24.416Z",
       "factors": [
         {
@@ -324,7 +325,8 @@
           "weight": 0.65
         }
       ],
-      "summary": "Rejection di area resistensi lokal $1,675-$1,700. Rasio ETH/BTC terus melemah, arus inflow Spot ETF ETH minim, dan fee burn L1 tertekan migrasi L2."
+      "summary": "Rejection di area resistensi lokal $1,675-$1,700. Rasio ETH/BTC terus melemah, arus inflow Spot ETF ETH minim, dan fee burn L1 tertekan migrasi L2.",
+      "updatedAt": "2026-12-03T15:10:13.923Z"
     },
     {
       "id": "sol-long-003",
@@ -342,7 +344,7 @@
       "confidence": 76,
       "winRate": 78,
       "timeframe": "4H",
-      "status": "active",
+      "status": "hit_sl",
       "createdAt": "2026-12-03T11:42:24.416Z",
       "factors": [
         {
@@ -486,7 +488,8 @@
           "weight": 0.88
         }
       ],
-      "summary": "Breakout retest area $69-$70 terkonfirmasi volume beli spot. Volume DEX dan pertumbuhan pengguna aktif harian terus memimpin kategori smart contract platform."
+      "summary": "Breakout retest area $69-$70 terkonfirmasi volume beli spot. Volume DEX dan pertumbuhan pengguna aktif harian terus memimpin kategori smart contract platform.",
+      "updatedAt": "2026-12-03T15:10:13.923Z"
     },
     {
       "id": "bnb-long-004",
@@ -504,7 +507,7 @@
       "confidence": 70,
       "winRate": 69,
       "timeframe": "1D",
-      "status": "active",
+      "status": "hit_sl",
       "createdAt": "2026-12-03T09:02:24.416Z",
       "factors": [
         {
@@ -648,7 +651,8 @@
           "weight": 0.76
         }
       ],
-      "summary": "Pantulan dari base support harian $535-$542 di atas MA penting. Mekanisme kuartalan Auto-Burn dan utilitas penguncian Launchpool menjaga demand."
+      "summary": "Pantulan dari base support harian $535-$542 di atas MA penting. Mekanisme kuartalan Auto-Burn dan utilitas penguncian Launchpool menjaga demand.",
+      "updatedAt": "2026-12-03T15:10:13.923Z"
     },
     {
       "id": "hist-btc-tp-001",
