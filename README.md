@@ -65,7 +65,7 @@ Hanya workflow `.github/workflows/update-signals.yml`:
 | --- | --- | --- |
 | Setiap 15 menit | `job:update-status` | Menutup sinyal aktif berdasarkan pemeriksaan harga spot TP1/SL; bukan rekonstruksi candle. |
 | Setiap 6 jam | `job:pipeline` | Menghitung kandidat baru dalam mode dry-run; tidak menulis data. |
-| Manual | `job:update-status`, `job:pipeline`, atau `job:pipeline:publish` | Publish manual hanya jika kandidat lolos ambang konfluensi. |
+| Manual | `job:update-status` atau `job:pipeline` | `job:pipeline` tetap dry-run. Publikasi dinonaktifkan sampai gate entry berbasis bukti dan freshness divalidasi; skor konfluensi lama bukan syarat publish. |
 
 Workflow akan checkout kode privat `rzzroza/rzzlab-website` ke `app/`, checkout
 repo ini ke `data/`, lalu menjalankan job dengan `SIGNALS_DATA_FILE` menunjuk ke

@@ -16,7 +16,6 @@ on:
         options:
           - update-status
           - pipeline
-          - pipeline-publish
 
 permissions:
   contents: write
@@ -96,13 +95,6 @@ jobs:
         env:
           SIGNALS_DATA_FILE: ${{ github.workspace }}/data/data/signals.json
         run: npm run job:pipeline
-
-      - name: Run pipeline and publish
-        if: steps.resolve.outputs.job == 'pipeline-publish'
-        working-directory: app
-        env:
-          SIGNALS_DATA_FILE: ${{ github.workspace }}/data/data/signals.json
-        run: npm run job:pipeline:publish
 
       - name: Commit data changes
         working-directory: data
