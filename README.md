@@ -12,7 +12,9 @@ dan histori sinyal. Aplikasi tidak lagi memakai Supabase.
   di-rollback, dan dibandingkan.
 - Situs hanya perlu membaca file publik; tidak ada service key atau kredensial
   database yang ditanam di Vercel.
-- Workflow memakai `GITHUB_TOKEN` bawaan Actions, bukan PAT pribadi.
+- `GITHUB_TOKEN` bawaan Actions hanya dipakai untuk menulis ke repo data ini.
+  Checkout kode dari repo website privat memakai secret terpisah dengan akses
+  baca saja.
 
 ## Struktur
 
@@ -65,10 +67,20 @@ Hanya workflow `.github/workflows/update-signals.yml`:
 | Setiap 6 jam | `job:pipeline` | Menghitung kandidat baru dalam mode dry-run; tidak menulis data. |
 | Manual | `job:update-status`, `job:pipeline`, atau `job:pipeline:publish` | Publish manual hanya jika kandidat lolos ambang konfluensi. |
 
-Workflow akan checkout kode publik `rzzroza/rzzlab-website` ke `app/`, checkout repo
-ini ke `data/`, lalu menjalankan job dengan `SIGNALS_DATA_FILE` menunjuk ke
+Workflow akan checkout kode privat `rzzroza/rzzlab-website` ke `app/`, checkout
+repo ini ke `data/`, lalu menjalankan job dengan `SIGNALS_DATA_FILE` menunjuk ke
 `data/data/signals.json`. Commit dan push hanya dilakukan bila isi file benar-
 benar berubah.
+
+### Secret yang dibutuhkan
+
+Tambahkan secret `WEBSITE_REPO_READ_TOKEN` di **Settings → Secrets and variables
+→ Actions** pada repo ini. Gunakan fine-grained personal access token dengan
+resource owner `rzzroza`, akses hanya ke repo privat `rzzroza/rzzlab-website`,
+dan permission **Contents: Read-only**. Workflow memeriksa keberadaan secret
+sebelum checkout dan memakai token hanya untuk langkah checkout. Jangan tempel
+token di chat, commit, file workflow, atau konfigurasi publik. Atur tanggal
+kedaluwarsa yang sesuai dan rotasi token melalui GitHub bila perlu.
 
 ## Siapa yang membaca?
 

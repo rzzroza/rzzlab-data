@@ -32,12 +32,22 @@ jobs:
     timeout-minutes: 15
 
     steps:
+      - name: Require website repository read token
+        env:
+          WEBSITE_REPO_READ_TOKEN: ${{ secrets.WEBSITE_REPO_READ_TOKEN }}
+        run: |
+          if [ -z "$WEBSITE_REPO_READ_TOKEN" ]; then
+            echo "::error title=Missing secret::Add WEBSITE_REPO_READ_TOKEN to this repository's Actions secrets."
+            exit 1
+          fi
+
       - name: Checkout application code
         uses: actions/checkout@v5
         with:
           repository: rzzroza/rzzlab-website
           ref: main
           path: app
+          token: ${{ secrets.WEBSITE_REPO_READ_TOKEN }}
           persist-credentials: false
 
       - name: Checkout data repository
